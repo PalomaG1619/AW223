@@ -1,5 +1,5 @@
 
-import  Estudiantes from "./components/estudiante";
+import  Estudiantes from "./components/Estudiante";
 import "./App.css";
 import {useState, useEffect} from "react";
 import { obtenerEstudiantes, guardarEstudiante, eliminarEstudiante } from "../src/services/estudianteService";
