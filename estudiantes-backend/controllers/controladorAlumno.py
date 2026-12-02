@@ -48,10 +48,8 @@ def actualizar():
     
 
 #ruta para eliminar
-@controladorAlumnoBP.route('/eliminararAlumno', methods=['DELETE'])
-def eliminar():
-    id = request.form.get('id','').strip()
-
+@controladorAlumnoBP.route('/eliminararAlumno/<int:id>', methods=['PUT'])
+def eliminar(id):
     try:
         deleteAlumno(id)
         return jsonify({"Completado":"Alumno Borrado"}),200
