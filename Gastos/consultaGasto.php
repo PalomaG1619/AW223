@@ -1,33 +1,36 @@
 <?php
-function consultaGasto() {
-    require_once"conexion.php";
 
-    $selectMsj = "SELECT * FROM gastos";
+function consultaGasto($conexion) {
 
-    try {
-        $rsMensaje = mysqli_query($conexion, $selectMsj);
-        mysqli_close($conexion);
-        return $rsMensaje;
-    } catch (Exception) {
-        die('Algo paso al consultar: '.$e->getMessage() );
+    $selectMsj = "SELECT * FROM gastos ORDER BY id DESC";
+
+    $rsMensaje = mysqli_query($conexion, $selectMsj);
+
+    if (!$rsMensaje) {
+        die("Error al consultar: " . mysqli_error($conexion));
     }
-}  
 
-function consultaGastoPorId($id) {
-    require_once "conexion.php";
+    return $rsMensaje;
+}
+
+
+function consultaGastoPorId($id, $conexion) {
 
     $selectMsj = "SELECT * FROM gastos WHERE id = ?";
 
     $stmt = mysqli_prepare($conexion, $selectMsj);
+
     mysqli_stmt_bind_param($stmt, "i", $id);
+
     mysqli_stmt_execute($stmt);
 
     $resultado = mysqli_stmt_get_result($stmt);
-    $mensaje = mysqli_fetch_assoc($resultado);
+
+    $gasto = mysqli_fetch_assoc($resultado);
 
     mysqli_stmt_close($stmt);
-    mysqli_close($conexion);
 
-    return $gastos;
+    return $gasto;
 }
+
 ?>

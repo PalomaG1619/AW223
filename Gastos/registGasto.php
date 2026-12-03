@@ -1,11 +1,19 @@
 
 <?php
-require_once "conexion.php"
+
+require_once "conexion.php";
+
 $concepto = trim($_POST["txtconcepto"] ?? "");
 $monto = trim($_POST["txtmonto"] ?? "");
 $categoria = trim($_POST["txtcategoria"] ?? "");
 
-if ($concepto === "" || $monto == "" || $categoria) {
+if (
+    $concepto === "" ||
+    $monto === "" ||
+    $categoria === "" ||
+    !is_numeric($monto) ||
+    $monto <= 0
+) {
     header("Location: index.php?estadophp=vacios");
     exit;
 }
@@ -15,16 +23,15 @@ $sql = "INSERT INTO gastos (concepto, monto, categoria)
 
 $stmt = mysqli_prepare($conexion, $sql);
 
-$stmt->bind_param("sss", $concepto, $monto, $categoria);
 mysqli_stmt_bind_param(
     $stmt,
-    "sss",
+    "sds",
     $concepto,
     $monto,
     $categoria
 );
 
-if(mysqli_stmt_execute($stmt)) {
+if (mysqli_stmt_execute($stmt)) {
     $estado = "exito";
 } else {
     $estado = "error";
@@ -35,4 +42,5 @@ mysqli_close($conexion);
 
 header("Location: index.php?estadophp=" . $estado);
 exit;
+
 ?>
